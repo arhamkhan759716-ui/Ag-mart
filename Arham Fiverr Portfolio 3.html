@@ -1,0 +1,606 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Arham Fiverr Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Direction: a plain, technical page. One column, a labelled rail on wide screens,
+   ink on warm paper, one burnt-orange accent. IBM Plex Sans for text, IBM Plex Mono for labels and figures. */
+:root {
+  --bg: #fbfaf6;
+  --surface: #f1efe7;
+  --fg: #0b0d10;
+  --muted: #3b404a;
+  --line: #b9b2a2;
+  --accent: #c2410c;
+  --accent-fg: #ffffff;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161311;
+    --surface: #201c19;
+    --fg: #fffdf9;
+    --muted: #d6cfc6;
+    --line: #5c5349;
+    --accent: #fb923c;
+    --accent-fg: #1c1009;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161311;
+  --surface: #201c19;
+  --fg: #fffdf9;
+  --muted: #d6cfc6;
+  --line: #5c5349;
+  --accent: #fb923c;
+  --accent-fg: #1c1009;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font: 500 1rem/1.6 var(--sans); }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+}
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+a, button, span { font: inherit; }
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+section[id], header[id] { scroll-margin-top: 72px; }
+
+/* Scroll progress: drawn only where the browser supports scroll-linked animation */
+.progress {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 6;
+}
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: grow linear both; animation-timeline: scroll(root); }
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.brand {
+  font: 700 1.125rem/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font: 600 0.8125rem/1.5 var(--mono);
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.nav a:hover { color: var(--accent); }
+
+/* Layout */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 56px;
+}
+.label {
+  font: 600 0.75rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* Hero */
+.hero { padding-block: 56px 48px; border-bottom: 1px solid var(--line); }
+.hero h1 {
+  font: 700 clamp(2.6rem, 8vw, 4.5rem)/1 var(--sans);
+  letter-spacing: -0.03em;
+  margin: 16px 0 14px;
+  text-wrap: balance;
+}
+.role { font: 600 1.25rem/1.4 var(--sans); margin-bottom: 20px; }
+.lead { font-size: 1.125rem; color: var(--muted); max-width: 40em; margin-bottom: 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .tags { margin-top: 32px; }
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.primary:hover { background: transparent; color: var(--accent); }
+
+/* Hero entrance and scroll reveal: every element rests in its visible state */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero > :nth-child(1) { animation-delay: 0.05s; }
+.hero > :nth-child(2) { animation-delay: 0.15s; }
+.hero > :nth-child(3) { animation-delay: 0.25s; }
+.hero > :nth-child(4) { animation-delay: 0.35s; }
+.hero > :nth-child(5) { animation-delay: 0.45s; }
+.hero > :nth-child(6) { animation-delay: 0.55s; }
+@supports (animation-timeline: view()) {
+  .section > * {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Sections: label rail on the left, content on the right */
+.section {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px 48px;
+  padding-block: 44px;
+  border-bottom: 1px solid var(--line);
+}
+.section > h2 { padding-top: 6px; }
+.section > * { min-width: 0; }
+@media (max-width: 720px) {
+  .section { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+
+/* About */
+.about p { font-size: 1.0625rem; max-width: 42em; }
+.about p + p { margin-top: 1em; }
+.why {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+.why li { position: relative; padding-left: 22px; }
+.why li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 10px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Lists with a row per item (services, included) */
+.services { list-style: none; }
+.services li {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 6px 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  transition: padding-left 0.25s ease;
+}
+.services li:first-child { border-top: 0; padding-top: 0; }
+.services li:hover { padding-left: 8px; }
+.services strong { font-weight: 700; transition: color 0.2s ease; }
+.services li:hover strong { color: var(--accent); }
+.services span { color: var(--muted); }
+@media (max-width: 560px) {
+  .services li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Packages */
+.packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+.pkg {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-width: 0;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.pkg:hover { border-color: var(--accent); transform: translateY(-3px); }
+.pkg h3 { font: 700 1.125rem/1.3 var(--sans); }
+.price { font: 600 2rem/1.15 var(--sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.price small {
+  display: block;
+  margin-top: 6px;
+  font: 500 0.875rem/1.4 var(--sans);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.price.quoted { font-size: 1.5rem; }
+.pkg ul { padding-left: 1.1em; }
+.pkg li { margin-block: 4px; }
+.note { margin-top: 16px; font-size: 0.875rem; color: var(--muted); max-width: 42em; }
+
+/* Process */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 24px;
+}
+.step { display: block; font: 600 0.8125rem var(--mono); color: var(--accent); margin-bottom: 8px; }
+.steps h3 { font: 700 1.0625rem var(--sans); margin-bottom: 6px; }
+.steps p { color: var(--muted); }
+
+/* Tools */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: 500 0.9375rem/1.5 var(--mono);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.tags li:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Work and testimonials */
+.work article,
+.quotes figure { padding-block: 20px; border-top: 1px solid var(--line); }
+.work article:first-child,
+.quotes figure:first-child { border-top: 0; padding-top: 0; }
+.work h3 { font: 700 1.125rem/1.3 var(--sans); margin-bottom: 6px; transition: color 0.2s ease; }
+.work article:hover h3 { color: var(--accent); }
+.work .meta { font: 500 0.8125rem/1.5 var(--mono); color: var(--muted); margin-bottom: 8px; }
+.work p:last-child { max-width: 42em; }
+.quotes { display: grid; gap: 0; }
+.quotes blockquote {
+  font: 500 1.125rem/1.5 var(--sans);
+  max-width: 40em;
+}
+.quotes figcaption {
+  margin-top: 10px;
+  font: 500 0.8125rem/1.5 var(--mono);
+  color: var(--muted);
+}
+
+/* FAQ */
+.faq details { border-top: 1px solid var(--line); }
+.faq details:first-child { border-top: 0; }
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+  cursor: pointer;
+  list-style: none;
+  font: 700 1rem/1.4 var(--sans);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  flex: none;
+  font: 400 1.25rem/1 var(--mono);
+  color: var(--accent);
+}
+.faq details[open] summary::after { content: "\2013"; }
+.faq details p {
+  padding-bottom: 18px;
+  color: var(--muted);
+  max-width: 42em;
+}
+
+/* Start a project: what to include in the first message */
+.brief h3 { font: 700 1rem/1.4 var(--sans); margin-bottom: 10px; }
+.start-intro { max-width: 42em; }
+
+/* Call to action band */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 44px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.cta h2 { font: 700 1.375rem/1.3 var(--sans); margin-bottom: 4px; }
+.cta p { color: var(--muted); }
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font: 500 0.8125rem/1.5 var(--mono);
+  color: var(--muted);
+}
+.footer-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer-nav a,
+.site-footer .top { color: var(--muted); text-decoration: none; transition: color 0.2s ease; }
+.footer-nav a:hover,
+.site-footer .top:hover { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="#top">Arham</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#faq">FAQ</a>
+      <a href="#start">Start</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="intro">
+    <p class="label">Website developer</p>
+    <h1>Arham</h1>
+    <p class="role">Professional website developer</p>
+    <p class="lead">I build fast, responsive websites for businesses, startups and individuals. Clean code, modern design, and a site that works well on every device.</p>
+    <div class="actions">
+      <span class="btn primary">Message me on Fiverr</span>
+      <a class="btn" href="#packages">View packages</a>
+    </div>
+    <ul class="tags" aria-label="Main services">
+      <li>Websites</li>
+      <li>Landing pages</li>
+      <li>WordPress</li>
+      <li>E-commerce</li>
+    </ul>
+  </section>
+
+  <section class="section" id="included">
+    <h2 class="label">Included</h2>
+    <ul class="services">
+      <li><strong>Responsive layout</strong><span>Looks right on phones, tablets and desktops.</span></li>
+      <li><strong>Fast loading</strong><span>Clean code and optimized images, so visitors do not wait.</span></li>
+      <li><strong>Search-ready setup</strong><span>Page titles, descriptions and structure set up for search engines.</span></li>
+      <li><strong>Clean handover</strong><span>Source files and a short guide once the site is complete.</span></li>
+    </ul>
+  </section>
+
+  <section class="section" id="about">
+    <h2 class="label">About</h2>
+    <div class="about">
+      <p>Hi, I'm Arham. I work on websites from the first sketch to the final launch: planning the structure, designing for phones and desktops, and building the site so it loads quickly.</p>
+      <p>Whether you need a new website from scratch, a landing page that turns visitors into customers, or improvements to an existing site, I focus on work you can be proud of and clear communication from start to finish.</p>
+      <ul class="why">
+        <li>Clear communication and regular updates</li>
+        <li>Mobile-first, SEO-friendly code</li>
+        <li>On-time delivery</li>
+        <li>Revisions until you are satisfied</li>
+        <li>Support after launch</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2 class="label">Services</h2>
+    <ul class="services">
+      <li><strong>Business websites</strong><span>Company and brand sites that explain what you do and make it easy to get in touch.</span></li>
+      <li><strong>Landing pages</strong><span>Focused pages for ads and lead generation, built to load fast on mobile.</span></li>
+      <li><strong>WordPress development</strong><span>New WordPress sites, custom themes, and customization of existing ones.</span></li>
+      <li><strong>E-commerce stores</strong><span>Online stores with product pages, cart and checkout set up for your products.</span></li>
+      <li><strong>Responsive design</strong><span>Layouts that work on phones, tablets and desktops.</span></li>
+      <li><strong>Fixes and maintenance</strong><span>Bug fixes, speed optimization and updates for sites that are already live.</span></li>
+    </ul>
+  </section>
+
+  <section class="section" id="packages">
+    <h2 class="label">Packages</h2>
+    <div>
+      <div class="packages">
+        <article class="pkg">
+          <h3>Basic</h3>
+          <p class="price">from PKR 20,000<small>Starting price</small></p>
+          <ul>
+            <li>Landing page or up to 3 pages</li>
+            <li>Fully responsive design</li>
+            <li>Basic SEO setup</li>
+            <li>Contact form</li>
+            <li>1 revision round</li>
+          </ul>
+        </article>
+        <article class="pkg">
+          <h3>Custom</h3>
+          <p class="price quoted">Quoted per project<small>Scope agreed before work starts</small></p>
+          <ul>
+            <li>Larger sites and e-commerce stores</li>
+            <li>Custom features and integrations</li>
+            <li>Revisions until you are satisfied</li>
+            <li>Support after launch</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Prices are in PKR. The final price depends on scope, and I confirm it before any work starts.</p>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <h2 class="label">Process</h2>
+    <ol class="steps">
+      <li><span class="step">Step 1</span><h3>Brief</h3><p>We talk through your goals, your content and examples you like.</p></li>
+      <li><span class="step">Step 2</span><h3>Plan</h3><p>We agree on the page structure and the design direction.</p></li>
+      <li><span class="step">Step 3</span><h3>Build</h3><p>I build the site and test it on phones and desktops.</p></li>
+      <li><span class="step">Step 4</span><h3>Launch</h3><p>The site goes live, and I stay on for support after launch.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" id="tools">
+    <h2 class="label">Tools</h2>
+    <ul class="tags">
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript</li>
+      <li>React</li>
+      <li>Next.js</li>
+      <li>WordPress</li>
+      <li>Tailwind CSS</li>
+      <li>Git</li>
+    </ul>
+  </section>
+
+  <section class="section" id="work">
+    <h2 class="label">Selected work</h2>
+    <div class="work">
+      <article>
+        <p class="meta">[Client type] · [Year]</p>
+        <h3>[Project name]</h3>
+        <p>[One or two sentences on what you built and what it achieved.]</p>
+      </article>
+      <article>
+        <p class="meta">[Client type] · [Year]</p>
+        <h3>[Project name]</h3>
+        <p>[One or two sentences on what you built and what it achieved.]</p>
+      </article>
+      <article>
+        <p class="meta">[Client type] · [Year]</p>
+        <h3>[Project name]</h3>
+        <p>[One or two sentences on what you built and what it achieved.]</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="feedback">
+    <h2 class="label">Client feedback</h2>
+    <div class="quotes">
+      <figure>
+        <blockquote>[Client feedback about working with you.]</blockquote>
+        <figcaption>[Client name], [Business]</figcaption>
+      </figure>
+      <figure>
+        <blockquote>[Client feedback about the finished website.]</blockquote>
+        <figcaption>[Client name], [Business]</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <h2 class="label">FAQ</h2>
+    <div>
+      <details>
+        <summary>How long does a website take?</summary>
+        <p>It depends on the number of pages, the content you provide and the features you need. I confirm a timeline before work starts, so you know when to expect the site.</p>
+      </details>
+      <details>
+        <summary>Do you provide the content and images?</summary>
+        <p>You can send them and I will place them. If you need help writing text or finding images, tell me before we start so it is part of the plan.</p>
+      </details>
+      <details>
+        <summary>Will the website work on phones?</summary>
+        <p>Yes. Every site is built mobile-first and tested on phones, tablets and desktops before launch.</p>
+      </details>
+      <details>
+        <summary>Can you fix or improve an existing website?</summary>
+        <p>Yes. I can fix bugs, improve loading speed and update content on a site that is already live.</p>
+      </details>
+      <details>
+        <summary>Do you offer support after launch?</summary>
+        <p>Custom packages include support after launch. For Basic projects, we agree on a support option when we plan the work.</p>
+      </details>
+      <details>
+        <summary>How do payments work?</summary>
+        <p>We agree on the price and payment terms before any work starts.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <h2 class="label">Start a project</h2>
+    <div>
+      <p class="start-intro">Send me a message on Fiverr with a short brief, and I will reply with next steps.</p>
+      <div class="brief">
+        <h3>Useful to include in your first message</h3>
+        <ul class="why">
+          <li>What the website is for</li>
+          <li>Examples of sites you like</li>
+          <li>Whether your content and images are ready</li>
+          <li>Your deadline, if you have one</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h2>Have a project in mind?</h2>
+      <p>Look over the packages, then send me a message on Fiverr.</p>
+    </div>
+    <a class="btn primary" href="#packages">View packages</a>
+  </div>
+
+  <footer class="site-footer">
+    <span>Arham, website developer</span>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#work">Work</a>
+      <a href="#faq">FAQ</a>
+      <a href="#start">Start</a>
+    </nav>
+    <a class="top" href="#top">Back to top</a>
+    <span>© 2026</span>
+  </footer>
+</main>
+
+</body></html>
